@@ -1,0 +1,10 @@
+# Documents and archives are kept outside the repository
+*.zip
+*.docx
+~$*
+*.pdf
+*.log
+Thumbs.db
+.DS_Store
+.vscode/
+.idea/

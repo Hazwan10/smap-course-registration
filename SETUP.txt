@@ -1,0 +1,66 @@
+SMAP COURSE REGISTRATION - SETUP (Windows + XAMPP)
+==================================================
+
+You need XAMPP with PHP 8 installed in C:\xampp.
+
+1. COPY THE WEBSITE
+   Extract the zip. Copy the "smap" folder into C:\xampp\htdocs
+   Check: this file must exist -> C:\xampp\htdocs\smap\index.php
+   (If you see C:\xampp\htdocs\smap\smap\index.php, move the inner folder up.)
+
+2. START XAMPP
+   Open the XAMPP Control Panel and start Apache and MySQL.
+
+   If MySQL does not start, another MySQL may be using port 3306. A separate
+   "MySQL Server 8.0" installation starts with Windows as the service MySQL80.
+   Press Start, type services.msc, open MySQL80, click Stop, and set
+   "Startup type" to Manual. Then start MySQL in XAMPP again.
+   This does not delete any data. Start the service again when you need it.
+
+3. CREATE THE DATABASES
+   In the XAMPP Control Panel click "Shell", paste this line, press Enter:
+
+   mysql -u root < C:\xampp\htdocs\smap\database\smap_all.sql
+
+   If your MySQL root user has a password, use this line instead:
+
+   mysql -u root -p < C:\xampp\htdocs\smap\database\smap_all.sql
+
+   Use the XAMPP Shell, not PowerShell: PowerShell does not accept "<".
+
+   WARNING: the script deletes and re-creates the databases smap_global,
+   smap_site_a, smap_site_b and smap_site_c. Other databases are not touched.
+   Run the same line again at any time to reset the sample data.
+
+4. CHECK THE DATABASES (optional)
+
+   mysql -u root -e "SHOW DATABASES LIKE 'smap%'"
+
+   You should see smap_global, smap_site_a, smap_site_b, smap_site_c.
+
+5. OPEN THE WEBSITE
+   http://localhost/smap
+
+   Username    Role                      Password (all accounts)
+   AI240101    Student, Site A           Demo@123
+   AE250101    Student, Site B           Demo@123
+   AN250101    Student, Site C           Demo@123
+   staff01     Academic office           Demo@123
+   admin       Database administrator    Demo@123
+
+ALREADY INSTALLED THE EARLIER VERSION?
+   To get the three new queries without deleting your data, copy the new "smap"
+   folder over the old one and run this in the XAMPP Shell:
+
+   mysql -u root < C:\xampp\htdocs\smap\database\update_queries.sql
+
+IF SOMETHING GOES WRONG
+   - "Cannot connect" or a database error: check that MySQL is started and
+     step 3 finished with no ERROR line.
+   - MySQL is not on port 3306: change 3306 in smap\app\config.php and add
+     the port to the command, for example:  mysql -u root -P 3307 < ...
+   - "Not Found": the folder is in the wrong place, see step 1.
+
+MORE INFORMATION
+   smap\README.md                        design, rubric map, member split, demo order
+   smap\database\two_session_tests.sql   lock and deadlock tests to run by hand
