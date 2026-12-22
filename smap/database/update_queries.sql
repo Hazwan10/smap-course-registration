@@ -6,13 +6,15 @@ DROP VIEW IF EXISTS q1_seat_utilisation, q2_under_registered, q3_high_demand,
                     q1_programme_performance, q2_long_class_days, q3_next_semester_demand;
 DROP FUNCTION IF EXISTS fn_grade_point;
 DELIMITER $$
+-- Points from the UTHM Academic Regulations (2018), Table 7. UTHM gives points by mark;
+-- only grades are stored here, so each grade uses the middle value of its range (A- is 3.70 to 3.94, so 3.82).
 CREATE FUNCTION fn_grade_point(p_grade VARCHAR(2)) RETURNS DECIMAL(3,2) DETERMINISTIC
 BEGIN
   RETURN CASE p_grade
-    WHEN 'A+' THEN 4.00 WHEN 'A' THEN 4.00 WHEN 'A-' THEN 3.67
-    WHEN 'B+' THEN 3.33 WHEN 'B' THEN 3.00 WHEN 'B-' THEN 2.67
-    WHEN 'C+' THEN 2.33 WHEN 'C' THEN 2.00 WHEN 'C-' THEN 1.67
-    WHEN 'D+' THEN 1.33 WHEN 'D' THEN 1.00 WHEN 'E' THEN 0.00
+    WHEN 'A+' THEN 4.00 WHEN 'A' THEN 4.00 WHEN 'A-' THEN 3.82
+    WHEN 'B+' THEN 3.46 WHEN 'B' THEN 3.12 WHEN 'B-' THEN 2.82
+    WHEN 'C+' THEN 2.46 WHEN 'C' THEN 2.12 WHEN 'C-' THEN 1.70
+    WHEN 'D+' THEN 1.20 WHEN 'D' THEN 1.20 WHEN 'E' THEN 0.00     -- UTHM has no D+, so it counts as D
   END;
 END$$
 DELIMITER ;

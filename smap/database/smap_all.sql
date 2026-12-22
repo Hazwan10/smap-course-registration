@@ -3159,13 +3159,15 @@ CREATE FUNCTION fn_day_name(p_day INT) RETURNS CHAR(3) DETERMINISTIC
 BEGIN
   RETURN ELT(p_day, 'MON','TUE','WED','THU','FRI','SAT','SUN');
 END$$
+-- Points from the UTHM Academic Regulations (2018), Table 7. UTHM gives points by mark;
+-- only grades are stored here, so each grade uses the middle value of its range (A- is 3.70 to 3.94, so 3.82).
 CREATE FUNCTION fn_grade_point(p_grade VARCHAR(2)) RETURNS DECIMAL(3,2) DETERMINISTIC
 BEGIN
   RETURN CASE p_grade
-    WHEN 'A+' THEN 4.00 WHEN 'A' THEN 4.00 WHEN 'A-' THEN 3.67
-    WHEN 'B+' THEN 3.33 WHEN 'B' THEN 3.00 WHEN 'B-' THEN 2.67
-    WHEN 'C+' THEN 2.33 WHEN 'C' THEN 2.00 WHEN 'C-' THEN 1.67
-    WHEN 'D+' THEN 1.33 WHEN 'D' THEN 1.00 WHEN 'E' THEN 0.00
+    WHEN 'A+' THEN 4.00 WHEN 'A' THEN 4.00 WHEN 'A-' THEN 3.82
+    WHEN 'B+' THEN 3.46 WHEN 'B' THEN 3.12 WHEN 'B-' THEN 2.82
+    WHEN 'C+' THEN 2.46 WHEN 'C' THEN 2.12 WHEN 'C-' THEN 1.70
+    WHEN 'D+' THEN 1.20 WHEN 'D' THEN 1.20 WHEN 'E' THEN 0.00     -- UTHM has no D+, so it counts as D
   END;
 END$$
 CREATE FUNCTION fn_slots(p_section INT) RETURNS VARCHAR(255) READS SQL DATA

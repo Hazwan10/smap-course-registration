@@ -19,7 +19,7 @@
     - `q1_seat_utilisation` is now `q1_programme_performance` (strategic): average grade point of each programme, compared with the university.
     - `q2_under_registered` is now `q2_long_class_days` (operational): students with 8 or more class hours in one day.
     - `q3_high_demand` is now `q3_next_semester_demand` (tactical): students who could take each follow-on course next semester, compared with the seats.
-    - New function `fn_grade_point` changes a grade into points. **Confirm the scale (A 4.00, A- 3.67, B+ 3.33 ...) with your faculty.**
+    - New function `fn_grade_point` changes a grade into points. The points are from Table 7 of the UTHM Academic Regulations (7th edition, June 2018). UTHM gives points by mark, but this system stores only grades, so each grade uses the middle value of its range (A 4.00, A- 3.82, B+ 3.46 ...).
 
 ## Not changed
 - No exam results page or credit exemption has been added.
